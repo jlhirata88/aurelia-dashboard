@@ -36,7 +36,7 @@ const pictures={
  gravity:['running-track.png','Runners follow the curved floor of the rotating habitat. The perspective is illustrative.'],
  cube:['tram-moon.png','The residential train follows the outside edge of the ring, with windows facing space. The Moon comes into view when the station is aligned.'],
  orbit:['twin-orbit.png','The station above the Moon. Orbit and viewing distance remain open.'],
- moon:['rover.png','A robotic rover samples lunar soil before crew visits.'],
+ moon:['banner-outpost.png','Two explorers approach a lunar outpost with solar arrays, sheltered habitats and a rover.'],
  heart:['garden30.png','Trees, daylight and gathering spaces in the residential ring.'],
  play:['drop-lab.png','A ball drop in a rotating corridor. Use the simulator to calculate its path.'],
  cost:['section.svg','Compare the two interior sections before estimating material quantities.'],
@@ -51,7 +51,7 @@ function picture(k,thumb=false){
   ?['outer-platform.png','A platform view of the train beside the space-facing outer wall. Gates separate the track from the promenade. Window size and deck height are illustrative.']
   :pictures[k];
  const img=`<img src="${src}" loading="lazy" decoding="async" alt="${thumb?'':caption}">`;
- return thumb?img:`<figure class="scene"><a href="${src}" target="_blank" rel="noopener">${img}</a><figcaption>${src.endsWith('.svg')?'Planning diagram':'AI concept'} · ${caption}</figcaption></figure>`;
+ return thumb?img:`<figure class="scene"><a href="${src}" target="_blank" rel="noopener">${img}</a><figcaption>${src.endsWith('.svg')?'Planning diagram':k==='moon'?'Lunar outpost':'AI concept'} · ${caption}</figcaption></figure>`;
 }
 function railway(){
  const nodes=Array.from({length:8},(_,i)=>{
@@ -80,13 +80,14 @@ const row=(k,title,sub='',type='file')=>`<a class="row" href="${k.startsWith('..
 const link=k=>row(k,names[k]||docs[k][0].split(' • 14')[0],docs[k]?k.split('/').slice(0,-1).join(' / '):sections[k][0],k);
 const library=Object.keys(docs);
 const covers={
+ 'banner-dawn.png':'Twin rings at sunrise over lunar craters',
  'twin-side.png':'Twin rings from the side',
  'twin-orbit.png':'Station in lunar orbit',
  'tram-moon.png':'Moon from the train',
  'garden.png':'Neighborhood garden',
  'street.png':'Residential street'
 };
-const defaults={home:['Integrated Lunar Civilization','twin-side.png']};
+const defaults={home:['Integrated Lunar Civilization','banner-dawn.png']};
 for(const [key,data] of Object.entries(sections))defaults[key]=data.slice(0,2);
 const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const ownerSite='https://aurelia-workspace.urelia--rize----ntegrated--unar--ivilization--roject.workers.dev';
@@ -169,7 +170,7 @@ async function loadEditions(){
 }
 function overview(){
  const [title,cover]=fields('home');
- return `<section class="hero"><img src="${cover}" alt="${covers[cover]}"><div><span class="eyebrow">Aurelia Prize • 2027</span><h1>${safe(title)}</h1><a class="btn" href="#gravity">${icon('gravity')} Explore ring rotation</a></div><small>AI concept · Design under study</small></section>${editor("home")}
+ return `<section class="hero"><div class="banner-art"><img src="${cover}" alt="${covers[cover]}" fetchpriority="high"></div><div class="banner-title"><span class="eyebrow">Aurelia Prize • 2027</span><h1>${safe(title)}</h1></div></section>${editor("home")}
 <h2>Project areas</h2><div class="grid">${[...sets.Engineering,'play'].map(tile).join('')}</div>
 <h2>Planning & decisions</h2>${link('map')}${link('reports/rim.md')}${link('prize')}`};
 const rotationTopics=[
