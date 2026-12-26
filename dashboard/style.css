@@ -33,7 +33,7 @@ article img{display:block;width:100%;height:auto;border-radius:10px}
 .scene{margin:18px 0 24px}
 .scene a,.scene img{display:block;width:100%;border-radius:13px}
 .scene img{max-height:clamp(220px,32vw,465px);object-fit:cover}
-.scene img[src$=".svg"],.scene img[src="tram-moon.png"],.scene img[src="twin-side.png"]{object-fit:contain;max-height:none}
+.scene img[src$=".svg"],.scene img[src="outer-platform.png"],.scene img[src="tram-moon.png"],.scene img[src="twin-side.png"]{object-fit:contain;max-height:none}
 .scene figcaption{font-size:14px;line-height:1.5;color:#536377;margin-top:8px}
 .railplan{display:grid;grid-template-columns:minmax(230px,36%) 1fr;align-items:center;gap:clamp(16px,3vw,42px)}
 .railplan svg{width:100%;display:block}

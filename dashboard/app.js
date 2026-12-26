@@ -47,7 +47,9 @@ const pictures={
  notes:['tram30.png','An alternative tram route beside the promenade.']
 };
 function picture(k,thumb=false){
- const [src,caption]=pictures[k];
+ const [src,caption]=k==='cube'&&!thumb
+  ?['outer-platform.png','A platform view of the train beside the space-facing outer wall. Gates separate the track from the promenade. Window size and deck height are illustrative.']
+  :pictures[k];
  const img=`<img src="${src}" loading="lazy" decoding="async" alt="${thumb?'':caption}">`;
  return thumb?img:`<figure class="scene"><a href="${src}" target="_blank" rel="noopener">${img}</a><figcaption>${src.endsWith('.svg')?'Planning diagram':'AI concept'} · ${caption}</figcaption></figure>`;
 }
