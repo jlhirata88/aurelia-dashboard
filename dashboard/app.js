@@ -76,7 +76,7 @@ function railway(){
  </div></section>`;
 }
 const tile=k=>`<a class="tile" href="#${k}">${picture(k,true)}<div class="top">${icon(k,28)}${tag(sections[k][1])}</div><h3>${names[k]}</h3><p>${sections[k][0]}</p></a>`;
-const row=(k,title,sub='',type='file')=>`<a class="row" href="${k.startsWith('../')?k:'#'+k}">${icon(type,23)}<div><strong>${title}</strong><p>${sub}</p></div></a>`;
+const row=(k,title,sub='',type='file')=>`<a class="row" href="${k.startsWith('../')?k:'#'+k}">${/^3[A-F]$/.test(k)?studyImage(k,true):icon(type,23)}<div><strong>${title}</strong><p>${sub}</p></div></a>`;
 const link=k=>row(k,names[k]||docs[k][0].split(' • 14')[0],docs[k]?k.split('/').slice(0,-1).join(' / '):sections[k][0],k);
 const library=Object.keys(docs);
 const covers={
@@ -188,6 +188,19 @@ const lessons=[
  ['When one drive stops','If a motor loses power, a ring can coast. A seized bearing is different because it can rapidly transfer torque to the hub. Each failure needs its own response.','Trace a loss of power on the work ring. Identify how to detect the fault, protect the other ring, maintain life support and reach shelter if the hub is unavailable. These are design questions, not a validated emergency plan.','reports/dual-rings.md'],
  ['What passengers experience','A person moving against the spin travels more slowly around the axis. At a 250 m radius, the 15 mph train cap gives about 0.75 g during steady travel. At a stop, the same passenger feels about 1 g.','Compare boarding, acceleration and steady riding. The calculator predicts physical loads. Human studies are needed to evaluate comfort, balance and adaptation.','heart']
 ];
+const studyPics={
+ '3A':['drop-lab.png','A dropped ball helps reveal how the floor moves beneath a free object.'],
+ '3B':['rotation-studies.png','Copper motor windings surround a bearing at the hub. This is one possible drive arrangement.'],
+ '3C':['rotation-studies.png','A curved truss illustrates how connected members could carry loads around the rim.'],
+ '3D':['rotation-studies.png','Solar arrays near the Moon illustrate one possible power source for the station.'],
+ '3E':['rotation-studies.png','A pair of pressure doors illustrates how a corridor could be divided into separate compartments.'],
+ '3F':['running-track.png','Running along the curved deck changes the force a person feels underfoot.']
+};
+function studyImage(id,small=false){
+ const [src,caption]=studyPics[id];
+ const frame=`<span class="study-frame view-${id}"><img src="${src}" decoding="async" alt="${small?'':caption}"></span>`;
+ return small?frame:`<figure class="scene study-art">${frame}<figcaption>AI concept · ${caption}</figcaption></figure>`;
+}
 function rotationGuide(){
  return '<section class="rotation"><h2>Engineering studies</h2>'+rotationTopics.map(([id,title,q],i)=>
   (i===5?'<h2>Related study</h2>':'')+row(id,id+' · '+title,(id==='3B'?'Next · ':'')+q.split('?')[0]+'?', 'gravity')).join('')+'</section>';
@@ -196,7 +209,7 @@ rotationTopics.forEach(([id,title,q],i)=>{
  const [subtitle,body,exercise,resource]=lessons[i];
  const next=rotationTopics[i+1];
  docs[id]=[id+' · '+title,`<a class="studyback" href="#gravity">← All rotation studies</a>
- <h1>${id} · ${title}</h1><p class="hint">${q.split('?')[0]}?</p>
+ <h1>${id} · ${title}</h1>${studyImage(id)}<p class="hint">${q.split('?')[0]}?</p>
  <h2>${subtitle}</h2><p>${body}</p>${id==='3A'?model():''}
  <h2>What to test</h2><p>${exercise}</p>
  ${link(resource)}
@@ -209,7 +222,7 @@ function model(){
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
  if(k==='cube')extra=railway();
- if(k==='gravity')return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+rotationGuide()+picture(k)+'<h2>Supporting material</h2>'+ids.map(link).join('');
+ if(k==='gravity')return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+rotationGuide()+'<h2>Supporting material</h2>'+ids.map(link).join('');
  if(k==='cost')extra=row('../dashboard/cost.html','Station cost worksheet','Compare three scenarios and download your inputs.');
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
  if(k==='moon')extra='<div class="panel"><strong>Surface development</strong>'+['Robotic surveys|Map resources, access and illumination. Verify local water before counting it in the supply budget.','Crew visits|Demonstrate landing, shelter, power and emergency return before extending stays.','Permanent housing|Compare local cover over stationary modules with a rotating habitat. Check clearance for spokes and transfers.'].map(s=>{const [a,b]=s.split('|');return '<details><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')+'</div>';

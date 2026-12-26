@@ -50,3 +50,20 @@ nav a[href="#gravity"]{line-height:1.35}
 .rotation .row[href="#3B"]{background:#fff6ed;border-color:#efb084}
 .studyback{display:inline-block;margin-bottom:15px;color:#285778}
 @media(max-width:580px){#crumb{font-size:13px;line-height:1.2;max-width:43%}}
+
+.study-frame{display:block;aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:10px;background:#102031}
+.study-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;max-height:none}
+.study-frame img[src="rotation-studies.png"]{width:202%;height:202%;max-width:none;object-fit:fill;left:-.5%;top:-.5%}
+.view-3C img,.view-3E img{transform:translateX(-50%)}
+.view-3D img{transform:translateY(-50%)}
+.view-3E img{transform:translate(-50%,-50%)}
+.row:has(.study-frame){flex-wrap:nowrap;gap:18px;padding:12px}
+.row .study-frame{flex:0 0 clamp(130px,17vw,230px)}
+.row:has(.study-frame) div{min-width:0;width:auto}
+.row:has(.study-frame) p{margin:5px 0 0}
+.study-art{max-width:836px}
+@media(max-width:640px){
+ .row:has(.study-frame){display:block;padding:12px}
+ .row .study-frame{width:100%;margin:0 0 12px}
+ .rotation .row:after{display:none}
+}
