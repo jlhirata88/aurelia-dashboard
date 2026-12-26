@@ -17,6 +17,7 @@ const paths={
 const icon=(k,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]||paths.file}"/></svg>`;
 const names={home:'Overview',cost:'Cost planning',map:'Roadmap',prize:'About',gravity:'Artificial gravity',cube:'Station design',orbit:'Orbital mechanics',moon:'Lunar surface',heart:'Human health',play:'Simulators',book:'Library',notes:'My notes'};
 const sets={Workspace:['home','map','cost','prize'],Engineering:['gravity','cube','orbit','moon','heart'],Resources:['play','book','notes']};
+if(location.origin!=='https://aurelia-workspace.urelia--rize----ntegrated--unar--ivilization--roject.workers.dev'){sets.Resources=sets.Resources.filter(k=>k!=='notes');delete names.notes}
 $('nav').innerHTML=Object.entries(sets).map(([h,keys])=>'<small>'+h+'</small>'+keys.map(k=>`<a href="#${k}">${icon(k)}${names[k]}</a>`).join('')).join('');
 $('#finder').insertAdjacentHTML('afterbegin',icon('search',18));$('.private').insertAdjacentHTML('afterbegin',icon('moon',16));
 const sections={
@@ -44,16 +45,14 @@ const covers={
 };
 const defaults={home:['Integrated Lunar Civilization','twin-side.png']};
 for(const [key,data] of Object.entries(sections))defaults[key]=data.slice(0,2);
-const editKey=k=>'aurelia.public.dashboard.v1.'+k;
 const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const ownerSite='https://aurelia-workspace.urelia--rize----ntegrated--unar--ivilization--roject.workers.dev';
+const ownerView=location.origin===ownerSite;
+const publicSite='https://jlhirata88.github.io/aurelia-dashboard/dashboard/index.html';
+let editions={},notice='';
 function fields(k){
- const fallback=defaults[k];
- try{
-  const pair=JSON.parse((window.cloudStore||localStorage).getItem(editKey(k)));
-  if(Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==='string'&&v.trim())&&
-    (k!=='home'||Object.hasOwn(covers,pair[1])))return pair;
- }catch{}
- return fallback;
+ const item=editions[k];
+ return (ownerView?(item?.draft||item?.published):item)||defaults[k];
 }
 function refreshSections(){
  for(const [k,data] of Object.entries(sections)){
@@ -61,39 +60,69 @@ function refreshSections(){
   data[0]=safe(desc);data[1]=safe(status);
  }
 }
-refreshSections();
 function editor(k){
+ if(!ownerView)return '';
  const home=k==='home',[first,second]=fields(k);
  const options=Object.entries(covers).map(([file,label])=>
   `<option value="${file}" ${file===second?'selected':''}>${label}</option>`).join('');
- return `<details class="editor"><summary>Edit ${home?'my view':'my copy'}</summary>
+ return `<details class="editor"><summary>Edit ${home?'headline and cover':'section'} · ${editions[k].draft?'Private draft':'Live version'}</summary>
  <form id="customize"><label>${home?'Headline':'Summary'}
  <textarea name="copy" required maxlength="${home?80:500}">${safe(first)}</textarea></label>
  ${home?`<label>Cover image<select name="detail">${options}</select></label>`:
  `<label>Status<input name="detail" required maxlength="32" value="${safe(second)}"></label>`}
- <p>${window.cloudStore?'Changes sync through your private workspace.':'Changes stay in this browser on this device.'} Original project files stay unchanged.</p>
- <button class="btn" type="submit">Save changes</button>
- <button type="button" id="restore">Restore default</button><p role="alert"></p></form></details>`;
+ <p>Save privately across devices or publish only this ${home?'cover and headline':'summary and status'}.</p>
+ <button type="submit" value="draft">Save draft</button>
+ <button type="submit" value="publish">Publish</button>
+ <button type="button" id="restore">Load live version</button>
+ <p role="alert"></p></form></details>`;
 }
 function bindEditor(k){
- const form=$('#customize');
- function save(pair){
-  try{
-   if(pair)(window.cloudStore||localStorage).setItem(editKey(k),JSON.stringify(pair));
-   else (window.cloudStore||localStorage).removeItem(editKey(k));
-  }catch{
-   form.querySelector('[role=alert]').textContent='Could not save. Check browser storage permissions.';
-   return;
-  }
-  refreshSections();render();
- }
- form.onsubmit=e=>{
-  e.preventDefault();
-  const pair=['copy','detail'].map(name=>form.elements[name].value.trim());
-  if(pair.every(Boolean))save(pair);
-  else form.querySelector('[role=alert]').textContent='Please fill in both fields.';
+ if(!ownerView)return;
+ const form=$('#customize'),msg=form.querySelector('[role=alert]');
+ const inputs=['copy','detail'].map(n=>form.elements[n]);
+ $('#restore').onclick=()=>{
+  const live=editions[k].published||defaults[k];
+  inputs.forEach((e,i)=>e.value=live[i]);
+  msg.textContent='Live values loaded. Save to replace this draft.';
  };
- $('#restore').onclick=()=>save(null);
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const pair=inputs.map(el=>el.value.trim());
+  if(!pair.every(Boolean)){msg.textContent='Please fill in both fields.';return}
+  const action=e.submitter?.value==='publish'?'publish':'draft';
+  if(action==='publish'&&!confirm('Publish these changes to '+names[k]+' for everyone?'))return;
+  const row=editions[k];
+  const controls=Array.from(form.elements);
+  controls.forEach(el=>el.disabled=true);
+  msg.textContent='Saving…';
+  try{
+   const res=await fetch('/api/editor',{method:'PUT',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({section:k,revision:row.revision,pair,action})});
+   if(res.status===409){msg.textContent='Another device saved changes. Copy your text, then reload before editing.';return}
+   if(!res.ok)throw Error();
+   row.revision=(await res.json()).revision;
+   if(action==='publish'){row.draft=null;row.published=pair}else row.draft=pair;
+   refreshSections();
+   notice=action==='publish'?'Published · Reload the public page to see changes.':'Draft saved · Only you can see this change.';
+   if(form.isConnected)render();
+  }catch{msg.textContent='Save not confirmed. Copy your text and check your sign-in before retrying.'}
+  finally{controls.forEach(el=>el.disabled=false)}
+ };
+}
+async function loadEditions(){
+ main.textContent='Opening dashboard…';
+ try{
+  if(window.cloudReady&&!(await window.cloudReady))throw Error();
+  const res=await fetch(ownerView?'/api/editor':ownerSite+'/api/published',{cache:'no-store',credentials:ownerView?'same-origin':'omit',redirect:'error',signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw Error();
+  const values=await res.json();
+  if(ownerView&&!Object.keys(defaults).every(k=>Number.isInteger(values[k]?.revision)))throw Error();
+  editions=values;
+ }catch{
+  if(ownerView){main.textContent='Cannot load your drafts. Sign in again and reload.';return}
+  notice='Showing the original project. Reload to check for published updates.';
+ }
+ $('.private').innerHTML=ownerView?'<a style="color:inherit" href="'+publicSite+'" target="_blank" rel="noopener">View public site ↗</a>':'<a style="color:inherit" href="'+ownerSite+'/">Admin login ↗</a>';
+ startWorkspace();
 }
 function overview(){
  const [title,cover]=fields('home');
@@ -113,22 +142,29 @@ function page(k){
  return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+extra+ids.slice(k==='prize'||k==='map'?1:0).map(link).join('');
 }
 function render(){
- const k=decodeURIComponent(location.hash.slice(1))||'home',q=search.value.trim().toLowerCase();
+ const route=location.hash.slice(1),k=Object.hasOwn(names,route)||Object.hasOwn(docs,route)?route:'home',q=search.value.trim().toLowerCase();
  const active=q?'book':names[k]?k:'book';
  document.body.classList.remove('open');$('#crumb').textContent=q?'Search':names[active];
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active&&!q));
  if(q){
  const results=[...Object.keys(sections),...library].filter(id=>(docs[id]?docs[id][1].replace(/<[^>]*>/g,''):names[id]+fields(id).join(' ')).toLowerCase().includes(q));
  main.innerHTML='<h2>'+results.length+' results</h2>'+(results.map(link).join('')||'Try “gravity”, “shielding” or “deadline”.');
- }else if(k==='notes'){
+ }else if(k==='notes'&&ownerView){
  main.innerHTML='<h1>My notes</h1><p>'+(window.cloudStore?'Notes sync through your private workspace.':'Personal questions and ideas stay in this browser on this device.')+'</p><textarea aria-label="My notes"></textarea><p id="saved"></p><button id="export">Download notes</button>';
- const area=$('textarea'),key='aurelia.public.notes.v1';
+ const area=$('textarea'),key='aurelia.notes.v1';
  function save(read){try{if(read)area.value=(window.cloudStore||localStorage).getItem(key)||'';else{(window.cloudStore||localStorage).setItem(key,area.value);$('#saved').textContent=window.cloudStore?'See cloud status below':'Saved locally'}}catch{$('#saved').textContent='Local storage unavailable. Download a copy before leaving.'}}
  save(true);area.oninput=()=>save(false);$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='Aurelia-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  }else if(docs[k])main.innerHTML='<article>'+docs[k][1]+'</article>';
  else if(k==='book')main.innerHTML='<h1>Library</h1>'+library.map(link).join('');
  else main.innerHTML=sections[k]?page(k):overview();
  if(!q&&Object.hasOwn(defaults,k))bindEditor(k);
+ if(ownerView||notice){
+  const banner=document.createElement('p');
+  banner.style.cssText='padding:10px 14px;margin-bottom:14px;background:#fff1df;color:#673513;border-radius:8px';
+  banner.setAttribute('role','status');
+  banner.textContent=notice||'Owner preview · Drafts are private until published.';
+  main.prepend(banner);notice='';
+ }
  const d=$('#disk');if(d){d.oninput=()=>{const w=Math.sqrt(19.62/d.value);$('.readout').textContent=d.value+' m diameter · '+(30*w/Math.PI).toFixed(2)+' rpm · '+(2*Math.PI/w).toFixed(2)+' s per turn'};d.oninput();document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d.value=b.dataset.d;d.oninput()})}
  window.scrollTo(0,0)
 }
@@ -142,5 +178,4 @@ document.onkeydown=e=>{if(e.target.closest('.editor'))return;if(e.key==='/'&&!e.
 render();
 
 }
-if(window.cloudReady)window.cloudReady.then(ok=>{if(ok)startWorkspace()});
-else startWorkspace();
+loadEditions();
