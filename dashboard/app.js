@@ -180,17 +180,36 @@ const rotationTopics=[
  ['3E','Safety & Redundancy','What happens if a bearing jams or a drive loses power? Examine how to isolate a fault and keep evacuation routes open.'],
  ['3F','Human Adaptation','How might passengers experience walking, turning their heads and riding the train? Compare the predictions with human research.']
 ];
+const lessons=[
+ ['From diameter to speed','The floor is 250 m from the axis. Its inward acceleration is the square of its speed divided by that radius. To reach 9.81 m/s², the floor must travel at about 49.5 m/s. One full turn takes about 31.7 seconds.','Compare the 200 m and 500 m options. The smaller ring needs more turns per minute to reach the same floor acceleration.','play'],
+ ['What turns the rings?','A motor supplies torque to change the spin rate. Bearings support and guide the rotating assembly. The two jobs can use different technologies. One layout to investigate puts a motor at each rotating connection to the hub.','Start with the two rings at rest. If the motors apply equal and opposite torques, their reactions on the hub cancel in the ideal case. If one ring carries more mass near its rim, it may take longer to reach the same speed. Compare how the hub responds during startup and after a load change.','reports/dual-rings.md'],
+ ['Follow the load','The floor pushes inward on passengers to keep them moving in a circle. Their equal outward force on the deck must pass into the structure. A continuous hoop carries tension around its circumference. Spokes can carry part of the load, depending on the design.','Trace the load from a full train through the rails and deck. Compare four evenly spaced trains with a case where one stops early and the loads become uneven.','cube'],
+ ['Starting and maintaining spin','The energy stored in each ring is half its moment of inertia times the square of its angular speed. Opposite spins can balance angular momentum, but both rings still store energy.','Estimate mass by distance from the axis. Then compare a slow startup with a faster one. For the same final speed, a shorter startup needs more average power. Track bearing losses and possible energy recovery separately.','cost'],
+ ['When one drive stops','If a motor loses power, a ring can coast. A seized bearing is different because it can rapidly transfer torque to the hub. Each failure needs its own response.','Trace a loss of power on the work ring. Identify how to detect the fault, protect the other ring, maintain life support and reach shelter if the hub is unavailable. These are design questions, not a validated emergency plan.','reports/dual-rings.md'],
+ ['What passengers experience','A person moving against the spin travels more slowly around the axis. At a 250 m radius, the 15 mph train cap gives about 0.75 g during steady travel. At a stop, the same passenger feels about 1 g.','Compare boarding, acceleration and steady riding. The calculator predicts physical loads. Human studies are needed to evaluate comfort, balance and adaptation.','heart']
+];
 function rotationGuide(){
- return '<section class="panel rotation"><h2>Study guide</h2>'+rotationTopics.map(([id,title,question])=>
-  `<details ${id==='3B'?'open':''}><summary>${id} · ${title}${id==='3B'?' <span class="tag warm">Next</span>':''}</summary><p>${question}</p>${id==='3A'?model():''}</details>`).join('')+'</section>';
+ return '<section class="rotation"><h2>Engineering studies</h2>'+rotationTopics.map(([id,title,q],i)=>
+  (i===5?'<h2>Related study</h2>':'')+row(id,id+' · '+title,(id==='3B'?'Next · ':'')+q.split('?')[0]+'?', 'gravity')).join('')+'</section>';
 }
+rotationTopics.forEach(([id,title,q],i)=>{
+ const [subtitle,body,exercise,resource]=lessons[i];
+ const next=rotationTopics[i+1];
+ docs[id]=[id+' · '+title,`<a class="studyback" href="#gravity">← All rotation studies</a>
+ <h1>${id} · ${title}</h1><p class="hint">${q.split('?')[0]}?</p>
+ <h2>${subtitle}</h2><p>${body}</p>${id==='3A'?model():''}
+ <h2>What to test</h2><p>${exercise}</p>
+ ${link(resource)}
+ ${next?row(next[0],'Next · '+next[0]+' · '+next[1],'','gravity'):row('gravity','Return to all rotation studies','','gravity')}`];
+ library.push(id);
+});
 function model(){
  return '<div class="panel"><strong>Rotation calculator · 1 g at the floor</strong><p class="readout"></p><input id="disk" type="range" min="50" max="600" step="10" value="500" aria-label="Floor diameter in metres"><p><button data-d="200">200 m</button> <button data-d="500">500 m</button></p><small>RPM = 60 √(9.81 / radius) / 2π. 500 m is the selected floor diameter. Use 200 m for comparison. Human comfort is still under review.</small></div>'
 }
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
  if(k==='cube')extra=railway();
- if(k==='gravity')extra=rotationGuide();
+ if(k==='gravity')return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+rotationGuide()+picture(k)+'<h2>Supporting material</h2>'+ids.map(link).join('');
  if(k==='cost')extra=row('../dashboard/cost.html','Station cost worksheet','Compare three scenarios and download your inputs.');
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
  if(k==='moon')extra='<div class="panel"><strong>Surface development</strong>'+['Robotic surveys|Map resources, access and illumination. Verify local water before counting it in the supply budget.','Crew visits|Demonstrate landing, shelter, power and emergency return before extending stays.','Permanent housing|Compare local cover over stationary modules with a rotating habitat. Check clearance for spokes and transfers.'].map(s=>{const [a,b]=s.split('|');return '<details><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')+'</div>';
@@ -199,7 +218,7 @@ function page(k){
 }
 function render(){
  const route=location.hash.slice(1),k=Object.hasOwn(names,route)||Object.hasOwn(docs,route)?route:'home',q=search.value.trim().toLowerCase();
- const active=q?'book':names[k]?k:'book';
+ const active=q?'book':rotationTopics.some(t=>t[0]===k)?'gravity':names[k]?k:'book';
  document.body.classList.remove('open');$('#crumb').textContent=q?'Search':names[active];
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active&&!q));
  if(q){
