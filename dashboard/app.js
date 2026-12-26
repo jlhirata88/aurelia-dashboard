@@ -34,14 +34,14 @@ const sections={
 const tag=s=>'<span class="tag '+(s==='In progress'?'warm':s==='Approved'?'green':'')+'">'+s+'</span>';
 const pictures={
  gravity:['twin-side.png','Two counter-rotating rings with 500 m floor diameters.'],
- cube:['rim-rail.png','An enclosed rail corridor beneath the residential promenade.'],
+ cube:['tram-moon.png','The residential train follows the outside edge of the ring, with windows facing space. The Moon comes into view when the station is aligned.'],
  orbit:['twin-orbit.png','The station above the Moon. Orbit and viewing distance remain open.'],
  moon:['rover.png','A robotic rover samples lunar soil before crew visits.'],
  heart:['garden30.png','Trees, daylight and gathering spaces in the residential ring.'],
  play:['drop-lab.png','A ball drop in a rotating corridor. Use the simulator to calculate its path.'],
  cost:['section.svg','Compare the two interior sections before estimating material quantities.'],
  map:['street30.png','A possible destination for the project, a neighborhood inside the ring.'],
- prize:['tram-moon.png','A passenger looks toward the Moon from a viewing bay.'],
+ prize:['street30.png','A tree-lined promenade inside the residential ring.'],
  team:['street.png','A shared street connects homes and shops.'],
  book:['garden.png','A balcony view of the neighborhood garden.'],
  notes:['tram30.png','An alternative tram route beside the promenade.']
@@ -67,6 +67,7 @@ function railway(){
  <text x="180" y="217" fill="#c2d5e7" font-size="16">speed limit</text></svg></div>
  <div><h2>Residential light rail</h2>
  <p><strong>4 trains · 8 proposed stops</strong></p>
+ <p>The enclosed track runs along the space-facing outer wall, separated from the pedestrian promenade.</p>
  <p>Orange stops show one possible starting position for each train. All four serve every stop, traveling against the ring’s spin.</p>
  <p>At a 250 m radius, evenly spaced stops are about 644 ft (196 m) apart. At the speed limit, passengers feel about 0.75 g during steady travel.</p>
  <details><summary>Open decision · Train capacity</summary><p>Compare 25, 50 and 100 passengers per train after estimating population and peak shift traffic. That would give 100, 200 or 400 places across four trains. No capacity has been selected.</p></details>
@@ -180,7 +181,7 @@ function page(k){
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
  if(k==='moon')extra='<div class="panel"><strong>Surface development</strong>'+['Robotic surveys|Map resources, access and illumination. Verify local water before counting it in the supply budget.','Crew visits|Demonstrate landing, shelter, power and emergency return before extending stays.','Permanent housing|Compare local cover over stationary modules with a rotating habitat. Check clearance for spokes and transfers.'].map(s=>{const [a,b]=s.split('|');return '<details><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')+'</div>';
  if(k==='prize'||k==='map')extra='<article>'+docs[ids[0]][1]+'</article>';
- return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+(k==='cube'?extra+picture(k):picture(k)+extra)+ids.slice(k==='prize'||k==='map'?1:0).map(link).join('');
+ return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+picture(k)+extra+ids.slice(k==='prize'||k==='map'?1:0).map(link).join('');
 }
 function render(){
  const route=location.hash.slice(1),k=Object.hasOwn(names,route)||Object.hasOwn(docs,route)?route:'home',q=search.value.trim().toLowerCase();
