@@ -33,7 +33,7 @@ const sections={
 };
 const tag=s=>'<span class="tag '+(s==='In progress'?'warm':s==='Approved'?'green':'')+'">'+s+'</span>';
 const pictures={
- gravity:['twin-side.png','Two counter-rotating rings with 500 m floor diameters.'],
+ gravity:['running-track.png','Runners follow the curved floor of the rotating habitat. The perspective is illustrative.'],
  cube:['tram-moon.png','The residential train follows the outside edge of the ring, with windows facing space. The Moon comes into view when the station is aligned.'],
  orbit:['twin-orbit.png','The station above the Moon. Orbit and viewing distance remain open.'],
  moon:['rover.png','A robotic rover samples lunar soil before crew visits.'],
