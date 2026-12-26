@@ -27,3 +27,16 @@ article img{display:block;width:100%;height:auto;border-radius:10px}
  .hero>div{grid-area:2/1;padding:18px 22px 26px}
  .hero small{top:6px;bottom:auto;right:6px;font-size:10px}
 }
+
+.tile{overflow:hidden}
+.tile>img{display:block;width:calc(100% + 40px);max-width:none;margin:-20px -20px 16px;aspect-ratio:2.05;object-fit:cover;background:#0d2136}
+.scene{margin:18px 0 24px}
+.scene a,.scene img{display:block;width:100%;border-radius:13px}
+.scene img{max-height:clamp(220px,32vw,465px);object-fit:cover}
+.scene img[src$=".svg"],.scene img[src="twin-side.png"]{object-fit:contain;max-height:none}
+.scene figcaption{font-size:14px;line-height:1.5;color:#536377;margin-top:8px}
+.railplan{display:grid;grid-template-columns:minmax(230px,36%) 1fr;align-items:center;gap:clamp(16px,3vw,42px)}
+.railplan svg{width:100%;display:block}
+.railplan h2{margin:0 0 12px}
+.railplan summary{font-weight:650;cursor:pointer;color:#255379}
+@media(max-width:860px){.railplan{grid-template-columns:1fr}.railplan svg{max-width:340px;margin:auto}}

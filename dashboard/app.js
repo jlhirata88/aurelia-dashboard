@@ -32,7 +32,47 @@ const sections={
  map:['From station dimensions to daily life and construction estimates.','In progress',['roadmap']]
 };
 const tag=s=>'<span class="tag '+(s==='In progress'?'warm':s==='Approved'?'green':'')+'">'+s+'</span>';
-const tile=k=>`<a class="tile" href="#${k}"><div class="top">${icon(k,28)}${tag(sections[k][1])}</div><h3>${names[k]}</h3><p>${sections[k][0]}</p></a>`;
+const pictures={
+ gravity:['twin-side.png','Two counter-rotating rings with 500 m floor diameters.'],
+ cube:['rim-rail.png','An enclosed rail corridor beneath the residential promenade.'],
+ orbit:['twin-orbit.png','The station above the Moon. Orbit and viewing distance remain open.'],
+ moon:['rover.png','A robotic rover samples lunar soil before crew visits.'],
+ heart:['garden30.png','Trees, daylight and gathering spaces in the residential ring.'],
+ play:['drop-lab.png','A ball drop in a rotating corridor. Use the simulator to calculate its path.'],
+ cost:['section.svg','Compare the two interior sections before estimating material quantities.'],
+ map:['street30.png','A possible destination for the project, a neighborhood inside the ring.'],
+ prize:['tram-moon.png','A passenger looks toward the Moon from a viewing bay.'],
+ team:['street.png','A shared street connects homes and shops.'],
+ book:['garden.png','A balcony view of the neighborhood garden.'],
+ notes:['tram30.png','An alternative tram route beside the promenade.']
+};
+function picture(k,thumb=false){
+ const [src,caption]=pictures[k];
+ const img=`<img src="${src}" loading="lazy" decoding="async" alt="${thumb?'':caption}">`;
+ return thumb?img:`<figure class="scene"><a href="${src}" target="_blank" rel="noopener">${img}</a><figcaption>${src.endsWith('.svg')?'Planning diagram':'AI concept'} · ${caption}</figcaption></figure>`;
+}
+function railway(){
+ const nodes=Array.from({length:8},(_,i)=>{
+  const a=i*Math.PI/4,x=180+136*Math.sin(a),y=180-136*Math.cos(a);
+  return `<circle cx="${x}" cy="${y}" r="18" fill="${i%2?'#e5eef4':'#ffa76e'}"/><text x="${x}" y="${y+6}" fill="#101e32" font-size="18" font-weight="700">${i+1}</text>`;
+ }).join('');
+ return `<section class="panel railplan"><div>
+ <svg role="img" aria-label="Eight stops in a loop. Four trains at stops 1, 3, 5 and 7 move clockwise against ring rotation." viewBox="0 0 360 360" text-anchor="middle" font-family="Segoe UI, sans-serif">
+ <rect width="360" height="360" rx="18" fill="#0d2136"/>
+ <circle cx="180" cy="180" r="136" fill="none" stroke="#6c94ac" stroke-width="6"/>
+ ${nodes}
+ ${Array.from({length:8},(_,i)=>`<path d="M-7 -7L3 0L-7 7" transform="translate(180 180) rotate(${22.5+45*i}) translate(0 -136)" fill="none" stroke="#ffac7e" stroke-width="4"/>`).join('')}
+ <text x="180" y="150" fill="#ffb385" font-size="14" letter-spacing="2">RESIDENTIAL</text>
+ <text x="180" y="192" fill="white" font-size="33" font-weight="700">15 mph</text>
+ <text x="180" y="217" fill="#c2d5e7" font-size="16">speed limit</text></svg></div>
+ <div><h2>Residential light rail</h2>
+ <p><strong>4 trains · 8 proposed stops</strong></p>
+ <p>Orange stops show one possible starting position for each train. All four serve every stop, traveling against the ring’s spin.</p>
+ <p>At a 250 m radius, evenly spaced stops are about 644 ft (196 m) apart. At the speed limit, passengers feel about 0.75 g during steady travel.</p>
+ <details><summary>Open decision · Train capacity</summary><p>Compare 25, 50 and 100 passengers per train after estimating population and peak shift traffic. That would give 100, 200 or 400 places across four trains. No capacity has been selected.</p></details>
+ </div></section>`;
+}
+const tile=k=>`<a class="tile" href="#${k}">${picture(k,true)}<div class="top">${icon(k,28)}${tag(sections[k][1])}</div><h3>${names[k]}</h3><p>${sections[k][0]}</p></a>`;
 const row=(k,title,sub='',type='file')=>`<a class="row" href="${k.startsWith('../')?k:'#'+k}">${icon(type,23)}<div><strong>${title}</strong><p>${sub}</p></div></a>`;
 const link=k=>row(k,names[k]||docs[k][0].split(' • 14')[0],docs[k]?k.split('/').slice(0,-1).join(' / '):sections[k][0],k);
 const library=Object.keys(docs);
@@ -134,12 +174,13 @@ function model(){
 }
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
+ if(k==='cube')extra=railway();
  if(k==='gravity')extra=model();
  if(k==='cost')extra=row('../dashboard/cost.html','Station cost worksheet','Compare three scenarios and download your inputs.');
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
  if(k==='moon')extra='<div class="panel"><strong>Surface development</strong>'+['Robotic surveys|Map resources, access and illumination. Verify local water before counting it in the supply budget.','Crew visits|Demonstrate landing, shelter, power and emergency return before extending stays.','Permanent housing|Compare local cover over stationary modules with a rotating habitat. Check clearance for spokes and transfers.'].map(s=>{const [a,b]=s.split('|');return '<details><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')+'</div>';
  if(k==='prize'||k==='map')extra='<article>'+docs[ids[0]][1]+'</article>';
- return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+extra+ids.slice(k==='prize'||k==='map'?1:0).map(link).join('');
+ return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+(k==='cube'?extra+picture(k):picture(k)+extra)+ids.slice(k==='prize'||k==='map'?1:0).map(link).join('');
 }
 function render(){
  const route=location.hash.slice(1),k=Object.hasOwn(names,route)||Object.hasOwn(docs,route)?route:'home',q=search.value.trim().toLowerCase();
@@ -150,12 +191,12 @@ function render(){
  const results=[...Object.keys(sections),...library].filter(id=>(docs[id]?docs[id][1].replace(/<[^>]*>/g,''):names[id]+fields(id).join(' ')).toLowerCase().includes(q));
  main.innerHTML='<h2>'+results.length+' results</h2>'+(results.map(link).join('')||'Try “gravity”, “shielding” or “deadline”.');
  }else if(k==='notes'&&ownerView){
- main.innerHTML='<h1>My notes</h1><p>'+(window.cloudStore?'Notes sync through your private workspace.':'Personal questions and ideas stay in this browser on this device.')+'</p><textarea aria-label="My notes"></textarea><p id="saved"></p><button id="export">Download notes</button>';
+ main.innerHTML='<h1>My notes</h1>'+picture('notes')+'<p>'+(window.cloudStore?'Notes sync through your private workspace.':'Personal questions and ideas stay in this browser on this device.')+'</p><textarea aria-label="My notes"></textarea><p id="saved"></p><button id="export">Download notes</button>';
  const area=$('textarea'),key='aurelia.notes.v1';
  function save(read){try{if(read)area.value=(window.cloudStore||localStorage).getItem(key)||'';else{(window.cloudStore||localStorage).setItem(key,area.value);$('#saved').textContent=window.cloudStore?'See cloud status below':'Saved locally'}}catch{$('#saved').textContent='Local storage unavailable. Download a copy before leaving.'}}
  save(true);area.oninput=()=>save(false);$('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([area.value],{type:'text/plain'}));a.download='Aurelia-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
  }else if(docs[k])main.innerHTML='<article>'+docs[k][1]+'</article>';
- else if(k==='book')main.innerHTML='<h1>Library</h1>'+library.map(link).join('');
+ else if(k==='book')main.innerHTML='<h1>Library</h1>'+picture('book')+library.map(link).join('');
  else main.innerHTML=sections[k]?page(k):overview();
  if(!q&&Object.hasOwn(defaults,k))bindEditor(k);
  if(ownerView||notice){
