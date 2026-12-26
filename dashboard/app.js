@@ -15,14 +15,14 @@ const paths={
  file:'M5 2h9l5 5v15H5z M14 2v6h5M9 12h6 M9 16h5',
  prize:'M6 3h12v5a6 6 0 0 1-12 0z M6 5H2q0 7 5 7 M18 5h4q0 7-5 7 M12 14v6 M7 21h10'};
 const icon=(k,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]||paths.file}"/></svg>`;
-const names={home:'Overview',cost:'Cost planning',map:'Roadmap',prize:'About',gravity:'Artificial gravity',cube:'Station design',orbit:'Orbital mechanics',moon:'Lunar surface',heart:'Human health',play:'Simulators',book:'Library',notes:'My notes'};
+const names={home:'Overview',cost:'Cost planning',map:'Roadmap',prize:'About',gravity:'Rotational Systems & Artificial Gravity',cube:'Station design',orbit:'Orbital mechanics',moon:'Lunar surface',heart:'Human health',play:'Simulators',book:'Library',notes:'My notes'};
 const sets={Workspace:['home','map','cost','prize'],Engineering:['gravity','cube','orbit','moon','heart'],Resources:['play','book','notes']};
 if(location.origin!=='https://aurelia-workspace.urelia--rize----ntegrated--unar--ivilization--roject.workers.dev'){sets.Resources=sets.Resources.filter(k=>k!=='notes');delete names.notes}
 $('nav').innerHTML=Object.entries(sets).map(([h,keys])=>'<small>'+h+'</small>'+keys.map(k=>`<a href="#${k}">${icon(k)}${names[k]}</a>`).join('')).join('');
 $('#finder').insertAdjacentHTML('afterbegin',icon('search',18));$('.private').insertAdjacentHTML('afterbegin',icon('moon',16));
 const sections={
  cost:['Estimate material, labor, delivery and operating costs for the two rings.','In progress',['reports/cost.md']],
- gravity:['Explore the selected 500 m habitat at 1.89 rpm and compare everyday motion at 1 g.','In progress',['reports/gravity.md','health','play']],
+ gravity:['Explore how two 500 m rings could spin in opposite directions at 1.89 rpm to produce 1 g at the floor.','In progress',['reports/gravity.md','health','play']],
  cube:['Two counter-rotating rings, one for work and one for residential life.','Selected',['reports/rim.md','reports/compare.md','reports/neighborhood.md','reports/dual-rings.md']],
  orbit:['Compare low lunar orbit, near-rectilinear halo orbit and distant retrograde orbit.','Initial study',['orbit-study']],
  moon:['Plan robotic construction, energy and resource use before permanent residency.','Proposed',['orbit-study']],
@@ -169,16 +169,28 @@ async function loadEditions(){
 }
 function overview(){
  const [title,cover]=fields('home');
- return `<section class="hero"><img src="${cover}" alt="${covers[cover]}"><div><span class="eyebrow">Aurelia Prize • 2027</span><h1>${safe(title)}</h1><a class="btn" href="#gravity">${icon('gravity')} Explore artificial gravity</a></div><small>AI concept · Design under study</small></section>${editor("home")}
+ return `<section class="hero"><img src="${cover}" alt="${covers[cover]}"><div><span class="eyebrow">Aurelia Prize • 2027</span><h1>${safe(title)}</h1><a class="btn" href="#gravity">${icon('gravity')} Explore ring rotation</a></div><small>AI concept · Design under study</small></section>${editor("home")}
 <h2>Project areas</h2><div class="grid">${[...sets.Engineering,'play'].map(tile).join('')}</div>
 <h2>Planning & decisions</h2>${link('map')}${link('reports/rim.md')}${link('prize')}`};
+const rotationTopics=[
+ ['3A','Physics & Calculations','How fast must the rings turn? At a 250 m floor radius, 1.89 rpm gives approximately 1 g. Try a different diameter below.'],
+ ['3B','Rotational Engineering','How can we start both rings spinning in opposite directions while keeping the central hub from spinning? Compare motor placement, bearing options and how the hub handles unequal loads.'],
+ ['3C','Structural Engineering','How do the ring walls, spokes and joints carry loads as the station spins and passengers move?'],
+ ['3D','Power & Energy','How much energy does spin-up take? Estimate the power needed to offset losses and how much energy braking could recover.'],
+ ['3E','Safety & Redundancy','What happens if a bearing jams or a drive loses power? Examine how to isolate a fault and keep evacuation routes open.'],
+ ['3F','Human Adaptation','How might passengers experience walking, turning their heads and riding the train? Compare the predictions with human research.']
+];
+function rotationGuide(){
+ return '<section class="panel rotation"><h2>Study guide</h2>'+rotationTopics.map(([id,title,question])=>
+  `<details ${id==='3B'?'open':''}><summary>${id} · ${title}${id==='3B'?' <span class="tag warm">Next</span>':''}</summary><p>${question}</p>${id==='3A'?model():''}</details>`).join('')+'</section>';
+}
 function model(){
  return '<div class="panel"><strong>Rotation calculator · 1 g at the floor</strong><p class="readout"></p><input id="disk" type="range" min="50" max="600" step="10" value="500" aria-label="Floor diameter in metres"><p><button data-d="200">200 m</button> <button data-d="500">500 m</button></p><small>RPM = 60 √(9.81 / radius) / 2π. 500 m is the selected floor diameter. Use 200 m for comparison. Human comfort is still under review.</small></div>'
 }
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
  if(k==='cube')extra=railway();
- if(k==='gravity')extra=model();
+ if(k==='gravity')extra=rotationGuide();
  if(k==='cost')extra=row('../dashboard/cost.html','Station cost worksheet','Compare three scenarios and download your inputs.');
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
  if(k==='moon')extra='<div class="panel"><strong>Surface development</strong>'+['Robotic surveys|Map resources, access and illumination. Verify local water before counting it in the supply budget.','Crew visits|Demonstrate landing, shelter, power and emergency return before extending stays.','Permanent housing|Compare local cover over stationary modules with a rotating habitat. Check clearance for spokes and transfers.'].map(s=>{const [a,b]=s.split('|');return '<details><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')+'</div>';
@@ -191,7 +203,7 @@ function render(){
  document.body.classList.remove('open');$('#crumb').textContent=q?'Search':names[active];
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active&&!q));
  if(q){
- const results=[...Object.keys(sections),...library].filter(id=>(docs[id]?docs[id][1].replace(/<[^>]*>/g,''):names[id]+fields(id).join(' ')).toLowerCase().includes(q));
+ const results=[...Object.keys(sections),...library].filter(id=>(docs[id]?docs[id][1].replace(/<[^>]*>/g,''):names[id]+' '+fields(id).join(' ')+(id==='gravity'?' '+rotationTopics.flat().join(' '):'')).toLowerCase().includes(q));
  main.innerHTML='<h2>'+results.length+' results</h2>'+(results.map(link).join('')||'Try “gravity”, “shielding” or “deadline”.');
  }else if(k==='notes'&&ownerView){
  main.innerHTML='<h1>My notes</h1>'+picture('notes')+'<p>'+(window.cloudStore?'Notes sync through your private workspace.':'Personal questions and ideas stay in this browser on this device.')+'</p><textarea aria-label="My notes"></textarea><p id="saved"></p><button id="export">Download notes</button>';

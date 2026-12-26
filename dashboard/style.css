@@ -40,3 +40,13 @@ article img{display:block;width:100%;height:auto;border-radius:10px}
 .railplan h2{margin:0 0 12px}
 .railplan summary{font-weight:650;cursor:pointer;color:#255379}
 @media(max-width:860px){.railplan{grid-template-columns:1fr}.railplan svg{max-width:340px;margin:auto}}
+
+nav a svg{flex-shrink:0}
+nav a[href="#gravity"]{line-height:1.35}
+.rotation h2{margin:0 0 12px}
+.rotation details{border-top:1px solid #dde3e9;padding:14px 0;margin:0}
+.rotation details:last-child{padding-bottom:0}
+.rotation summary{line-height:1.6}
+.rotation .tag{margin-left:6px}
+.rotation details>p{max-width:70ch;color:#435568}
+@media(max-width:580px){#crumb{font-size:13px;line-height:1.2;max-width:43%}}
