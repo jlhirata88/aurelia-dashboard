@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" font-family="Segoe UI,sans-serif" font-size="17" fill="#173749" text-anchor="middle">
+<rect width="1080" height="480" fill="#f7f5ef"/>
+<defs>
+<g id="wing"><rect width="112" height="256" fill="#beddd9"/><rect y="192" width="112" height="64" fill="#ffd39d"/><path d="M0 64H112M0 128H112M0 192H112" stroke="#173749" stroke-width="3"/><text x="56" y="38">Homes</text><text x="56" y="102">Homes</text><text x="56" y="166">Homes</text><text x="56" y="231">Shops</text></g>
+<g id="tree"><path d="M0 0V-80" stroke="#805336" stroke-width="5"/><ellipse cy="-68" rx="20" ry="32" fill="#759f6a"/></g>
+<g id="person"><circle cy="-26" r="2.8"/><path d="M0 -22V-12L-4 0M0 -12L4 0M-5 -12L0 -21L5 -12" fill="none" stroke="#193442" stroke-width="2.6"/></g>
+</defs>
+<text x="240" y="36" font-size="23">24 × 16 m  /  Pedestrian street</text>
+<text x="788" y="36" font-size="23">30 × 20 m  /  Tram option</text>
+<g transform="translate(48 120)">
+<use href="#wing"/><use href="#wing" x="272"/><use href="#person" x="180" y="256"/><use href="#person" x="205" y="256"/><use href="#tree" x="143" y="256"/><use href="#tree" x="240" y="256"/>
+<rect width="384" height="256" fill="none" stroke="#173749" stroke-width="3"/>
+<text x="192" y="289">10 m street</text></g>
+<g transform="translate(548 56)">
+<use href="#wing" y="64"/><use href="#wing" x="368" y="64"/>
+<rect width="480" height="64" fill="#f9ebc8"/><text x="240" y="38">4 m overhead zone</text>
+<use href="#person" x="175" y="320"/><use href="#person" x="195" y="320"/><use href="#tree" x="140" y="320"/><use href="#tree" x="229" y="320"/><use href="#person" x="345" y="320"/>
+<rect x="256" y="256" width="64" height="64" fill="#ffe0bd"/><rect x="269.6" y="272" width="36.8" height="46" rx="8" fill="#176875"/><rect x="273" y="277" width="30" height="25" rx="4" fill="#fff"/>
+<rect width="480" height="320" fill="none" stroke="#173749" stroke-width="3"/>
+<text x="184" y="353">9 m</text><text x="288" y="353">4 m</text><text x="344" y="353">3 m</text>
+<text x="240" y="174">16 m street</text></g>
+<text x="540" y="455">Same scale  •  7 m building depth per side  •  1.8 m people  •  Rail allowance excludes platforms</text></svg>

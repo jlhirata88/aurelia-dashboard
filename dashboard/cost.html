@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurelia • Station costs</title><link rel="stylesheet" href="style.css">
+<style>body{padding:0}main{max-width:1260px}input{width:110px;background:#f2f6fa;border:1px solid #b6c5d3;padding:7px;border-radius:5px}input[type=text]{width:205px}label{flex-wrap:wrap}td,th{padding:7px}td:first-child{min-width:165px}td:nth-child(5){white-space:nowrap}button[aria-pressed=true]{background:#172e45;color:white}.row{flex-wrap:wrap}input:invalid{border-color:red}small{color:#435b71}</style>
+<header><a href="index.html#cost">Aurelia / Cost planning</a><a href="index.html#reports/cost.md">Method and assumptions</a></header>
+<main><div class="eyebrow">Two 500 m rings · constant 2026 USD</div><h1>Station cost worksheet</h1>
+<p>Compare construction and annual operations. Each scenario starts with the same illustrative geometry. Enter your own quantities, prices and sources. Blank costs remain unknown.</p>
+<div class="row" id="cases"></div>
+<h2>Ring envelope</h2><p>Both rings use the same circular tube in this example. Floor offset is measured outward from the tube center. Shield loading is a mass assumption only.</p>
+<div id="inputs" class="row"></div><div class="panel" id="mass"></div>
+<h2>Cost breakdown</h2><p>Freight uses installed mass. Enter Earth-supplied hardware only. Use the equipment row for components excluded from the shell and shielding. Annual resupply covers delivery separately from purchases.</p>
+<table><thead><tr><th>Item</th><th>Quantity</th><th>Unit</th><th>USD / unit</th><th>Subtotal</th><th>Source or assumption</th></tr></thead><tbody></tbody></table>
+<div class="panel" id="summary" aria-live="polite"></div><button id="download">Download scenario</button> <span id="status"></span>
+<script src="cost.js"></script></main></html>

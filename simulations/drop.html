@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurelia • Drop test</title>
+<style>
+*{box-sizing:border-box}body{background:#091523;color:#edf5fa;font:16px/1.5 system-ui;margin:0 auto;padding:4vw;max-width:1080px}header,section,nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}b,small{color:#76e1d0;letter-spacing:.1em}h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:12px 0}p,details{color:#b8cada;max-width:78ch}nav,article{border:1px solid #30465a;background:#102236;padding:16px;border-radius:14px}nav{margin:24px 0 14px}article{flex:1 1 240px;text-align:center;padding:14px}button,select{font:inherit;border-radius:7px;padding:8px;background:#213d54;color:white;border:1px solid #496279}button{background:#76e1d0;color:#071621;font-weight:700;padding:9px 22px;cursor:pointer}input{accent-color:#76e1d0;vertical-align:middle;max-width:40vw}svg{display:block;width:100%;max-height:320px}strong{font-size:22px;color:#ffc285}details{margin-top:20px}summary{cursor:pointer}output{font-variant-numeric:tabular-nums}
+</style>
+<header><b>AURELIA / FLIGHT LAB</b><small>01 &nbsp; • &nbsp; ORBITAL GRAVITY</small></header>
+<h1>Where does the ball land?</h1>
+<p>Release a ball from rest relative to each room. The dashed line marks the spot directly below your hand. Both decks spin toward the right and provide 1 g at the floor.</p>
+<nav><label>Height <input id="height" type="range" min=".5" max="2.5" value="1.5" step=".1"> <output id="meters"></output></label>
+<label>First diameter <select id="diam"><option>20</option><option>50</option><option>100</option><option selected>200</option><option>300</option></select> m</label>
+<select id="speed" aria-label="Playback speed"><option value=".2">5× slower</option><option value="1">Real time</option></select><button id="play">Drop again</button></nav>
+<section id="panels"></section>
+<p id="note" aria-live="polite"></p>
+<details><summary>Physics and limits</summary>
+<p>The view unwraps each deck. Horizontal distance is arc length along the floor. Vertical distance is radial height. Both axes use the same scale. Dot size is symbolic. Times are physical seconds regardless of playback speed.</p>
+<p>For floor radius R, height h and g = 9.81 m/s², set ω = √(g/R). The released point continues straight at speed ω(R−h) in a freely falling frame. After time t, its radius is (R−h)√(1+(ωt)²). Its signed distance along the rotating floor is R[atan(ωt)−ωt]. Impact occurs at radius R. Earth uses uniform g.</p>
+<p>Assumes steady rotation, a circular deck and no air drag, release push, vibration, tidal forces or bounce. A flat cabin floor would change the intersection. This model predicts motion only. It cannot predict dizziness or long-term health.</p></details>
+<script>
+function drop(D,h){
+ const g=9.81;
+ if(!D)return {rpm:0,T:Math.sqrt(2*h/g),at:t=>[0,h-g*t*t/2]};
+ const R=D/2,w=Math.sqrt(g/R),r=R-h;
+ return {rpm:30*w/Math.PI,T:Math.sqrt(h*(2*R-h))/(r*w),
+ at:t=>[R*(Math.atan(w*t)-w*t),R-r*Math.hypot(1,w*t)]};
+}
+const el=id=>document.getElementById(id);
+let frame;
+function draw(animate){
+ cancelAnimationFrame(frame);
+ const h=+el('height').value,D=+el('diam').value,speed=+el('speed').value;
+ el('meters').textContent=h.toFixed(1)+' m';
+ const cases=[0,D,500].map(d=>drop(d,h)),lag=c=>-100*c.at(c.T)[0];
+ const scale=235/h,pt=(c,t)=>{const [x,y]=c.at(t);return [169+x*scale,265-y*scale]};
+ el('panels').innerHTML=cases.map((c,i)=>{
+ const curve=Array.from({length:101},(_,k)=>pt(c,k*c.T/100).join(',')).join(' ');
+ return `<article><b>${i?[0,D,500][i]+' m diameter':'Earth'}</b><div>${i?c.rpm.toFixed(2)+' rpm':'Uniform gravity'}</div>
+ <svg viewBox="0 0 270 292" aria-label="Ball trajectory"><path d="M169 30V265" stroke="#b3c8de" stroke-dasharray="4 5"/>
+ <path d="M10 265H260" stroke="#76e1d0" stroke-width="3"/><path d="M169 259V273" stroke="white" stroke-width="2"/>
+ <polyline points="${curve}" stroke="#ffc285" opacity=".52" stroke-width="2" fill="none"/>
+ <circle id="ball${i}" r="6" fill="#ffc285"/></svg>
+ <strong>${i?lag(c).toFixed(1)+' cm behind':'Directly below'}</strong><div>${c.T.toFixed(3)} s to floor</div></article>`
+ }).join('');
+ el('note').textContent='The ball starts closer to the axis, so it moves more slowly than the floor. The floor gets ahead of it. At 500 m the ball lands '+(lag(cases[1])-lag(cases[2])).toFixed(1)+' cm closer to the mark than at '+D+' m.';
+ const start=performance.now();
+ function tick(now){
+ const t=animate?Math.max(0,now-start)*speed/1000:Infinity;
+ cases.forEach((c,i)=>{const [x,y]=pt(c,Math.min(t,c.T));el('ball'+i).setAttribute('cx',x);el('ball'+i).setAttribute('cy',y)});
+ if(cases.some(c=>t<c.T))frame=requestAnimationFrame(tick);
+ }tick(start)
+}
+el('height').oninput=()=>draw(false);
+el('diam').onchange=el('speed').onchange=el('play').onclick=()=>draw(true);
+draw(false);
+</script></html>

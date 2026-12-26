@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" font-family="Segoe UI, sans-serif" fill="#f1f6fa" font-size="17">
+<rect width="1100" height="500" rx="16" fill="#102031"/>
+<text x="35" y="44" font-size="23" font-weight="bold">Equal floor diameters</text>
+<text x="35" y="74" fill="#bcd2e0">Side view along the length of the station</text>
+<path stroke="#40566a" d="M460 30V470"/>
+<path stroke="#7593a9" stroke-width="9" d="M60 268H415"/>
+<path stroke="#75899e" stroke-width="5" d="M161 132V404 M337 132V404"/>
+<g fill="#92b7cb"><rect x="148" y="119" width="26" height="26" rx="4"/><rect x="148" y="391" width="26" height="26" rx="4"/></g>
+<g fill="#68d7c6"><rect x="313" y="119" width="48" height="26" rx="4"/><rect x="313" y="391" width="48" height="26" rx="4"/></g>
+<path d="M49 132H418M49 404H418" stroke="#b6d0dd" stroke-dasharray="5 5"/>
+<path stroke="#fff" d="M62 132V404M53 132H71M53 404H71"/>
+<text transform="translate(48 298) rotate(-90)">500 m</text>
+<g text-anchor="middle"><text x="161" y="109">Work</text><text x="337" y="109">Residential</text><text x="249" y="251">Hub</text></g>
+<circle cx="337" cy="404" r="34" fill="none" stroke="#ffbc71" stroke-width="3"/>
+<text x="32" y="466" fill="#bcd2e0">Ring thickness and spacing exaggerated</text>
+<text x="492" y="44" font-size="23" font-weight="bold">Residential rim · enlarged section</text>
+<text x="492" y="74" fill="#bcd2e0">Looking along the track • Concept only</text>
+<rect x="502" y="106" width="425" height="295" rx="12" fill="#273d51" stroke="#9db4c5" stroke-width="8"/>
+<path d="M506 231H923" stroke="#9db4c5" stroke-width="13"/>
+<text x="532" y="155">Pedestrian street</text>
+<path d="M825 225V161M877 225V174" stroke="#ce9a66" stroke-width="7"/>
+<g fill="#72b59b"><ellipse cx="825" cy="154" rx="28" ry="39"/><ellipse cx="877" cy="168" rx="21" ry="29"/></g>
+<path d="M670 238V397" stroke="#9db4c5" stroke-width="8"/>
+<text x="531" y="313">Services</text>
+<rect x="714" y="259" width="110" height="114" rx="18" fill="#65d3c5"/>
+<rect x="724" y="270" width="90" height="58" rx="9" fill="#102031"/>
+<text x="748" y="354" fill="#102031">Tram</text>
+<path stroke="#ffbe72" stroke-width="7" d="M733 383H806M741 373V394M799 373V394"/>
+<path stroke="#102031" stroke-width="13" d="M927 277V329"/>
+<path stroke="#8de9ff" stroke-width="3" d="M921 277V329M928 277V329M935 277V329"/>
+<path d="M778 303H1050" stroke="#ffbe72" stroke-dasharray="7 4" stroke-width="3"/>
+<path fill="#ffbe72" d="M1058 303l-14-7v14z"/>
+<text x="965" y="284">Space</text>
+<text x="949" y="355" fill="#8de9ff">Viewport</text>
+<text x="492" y="447" fill="#bcd2e0">Down is toward the outer rim. The view is sideways,</text>
+<text x="492" y="471" fill="#bcd2e0">away from the other ring.</text></svg>

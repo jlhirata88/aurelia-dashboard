@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#193442" font-size="15">
+<rect width="920" height="480" fill="#f6f5ef"/>
+<text x="460" y="32" font-size="22" font-weight="bold">Residential ring  /  24 m wide × 16 m high</text>
+<defs>
+<g id="section">
+<rect width="384" height="256" fill="#fffdf7" stroke="#193442" stroke-width="3"/>
+<path d="M0 0H112V192H0ZM272 0H384V192H272Z" fill="#c5ded9"/>
+<path d="M0 64H112M0 128H112M272 64H384M272 128H384M0 192H112M272 192H384" stroke="#33515e" stroke-width="3"/>
+<path d="M0 0H384" stroke="#193442" stroke-width="5"/>
+<text x="56" y="38">Homes</text><text x="328" y="38">Homes</text>
+<text x="56" y="102">Homes</text><text x="328" y="102">Homes</text>
+<text x="56" y="166">Homes</text><text x="328" y="166">Homes</text>
+</g>
+<g id="person"><circle cy="-26.4" r="2.4"/><path d="M0 -22V-12L-3 -1M0 -12L3 -1M-4 -13L0 -21L4 -13" stroke="#193442" stroke-width="2.3" fill="none"/></g>
+<g id="tree"><path d="M0 0V-68" stroke="#87644a" stroke-width="4"/><ellipse cy="-72" rx="22" ry="30" fill="#779e67"/><circle cx="-9" cy="-62" r="16" fill="#577e52"/><rect x="-14" y="-8" width="28" height="8" fill="#bc9466"/></g>
+</defs>
+<g transform="translate(44 105)">
+<text x="192" y="-26" font-size="19">Main street</text><use href="#section"/>
+<path fill="#f4c18c" d="M0 193h112v62H0zM272 193h112v62H272z"/>
+<text x="56" y="230">Shop</text><text x="328" y="230">Café</text>
+<use href="#tree" x="140" y="256"/><use href="#person" x="183" y="256"/><use href="#person" x="198" y="256"/><use href="#tree" x="245" y="256"/>
+<text x="56" y="284">7 m</text><text x="192" y="284">10 m street</text><text x="328" y="284">7 m</text>
+</g>
+<g transform="translate(492 105)">
+<text x="192" y="-26" font-size="19">Garden plaza</text><use href="#section"/>
+<path fill="#f4c18c" d="M0 193h64v62H0zM320 193h64v62H320z"/>
+<text x="32" y="230">Shop</text><text x="352" y="230">Café</text>
+<use href="#person" x="92" y="256"/><use href="#tree" x="147" y="256"/><use href="#tree" x="216" y="256"/><use href="#person" x="272" y="256"/><use href="#person" x="286" y="256"/>
+<text x="32" y="284">4 m</text><text x="192" y="284">16 m plaza</text><text x="352" y="284">4 m</text>
+</g>
+<text x="460" y="430">4 m floor spacing   •   1.8 m people   •   6.4 m trees   •   Same scale in both views</text>
+<text x="460" y="456" fill="#576675">Concept only   /   Structure, utilities, planting depth and shielding require separate sizing.</text>
+</svg>
