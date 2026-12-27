@@ -58,7 +58,10 @@ function railway(){
   const a=i*Math.PI/4,x=180+136*Math.sin(a),y=180-136*Math.cos(a);
   return `<circle cx="${x}" cy="${y}" r="18" fill="${i%2?'#e5eef4':'#ffa76e'}"/><text x="${x}" y="${y+6}" fill="#101e32" font-size="18" font-weight="700">${i+1}</text>`;
  }).join('');
- return `<section class="panel railplan"><div>
+ return `<h2>Inside the residential ring</h2>
+ <figure class="scene"><a href="residential-two-trains.png" target="_blank" rel="noopener"><img src="residential-two-trains.png" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Apartments and a tree-lined street beside a passenger train, with a maintenance workshop and orange service train below."></a>
+ <figcaption>Residents board at street level. A separate train carries crews and equipment on the maintenance deck below. Both lines run along the windowed wall facing space.</figcaption></figure>
+ <section class="panel railplan"><div>
  <svg role="img" aria-label="Eight stops in a loop. Four trains at stops 1, 3, 5 and 7 move clockwise against ring rotation." viewBox="0 0 360 360" text-anchor="middle" font-family="Segoe UI, sans-serif">
  <rect width="360" height="360" rx="18" fill="#0d2136"/>
  <circle cx="180" cy="180" r="136" fill="none" stroke="#6c94ac" stroke-width="6"/>
