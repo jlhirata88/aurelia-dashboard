@@ -53,6 +53,19 @@ function picture(k,thumb=false){
  const img=`<img src="${src}" loading="lazy" decoding="async" alt="${thumb?'':caption}">`;
  return thumb?img:`<figure class="scene"><a href="${src}" target="_blank" rel="noopener">${img}</a><figcaption>${src.endsWith('.svg')?'Planning diagram':k==='moon'?'Lunar outpost':'AI concept'} · ${caption}</figcaption></figure>`;
 }
+function spokeGallery(){
+ return `<section id="spoke-elevators"><h2>Spoke elevators</h2>
+ <h3>The residential lobby</h3>
+ <figure class="scene"><a href="spoke-lobby.png" target="_blank" rel="noopener"><img src="spoke-lobby.png" width="1672" height="941" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Green boarding and amber arrival paths lead to two gates beside the promenade."></a>
+ <figcaption>Passengers board at street level. Either gate could handle both arrivals and departures while the other elevator is under repair.</figcaption></figure>
+ <h3>Inside the 20-seat cabin</h3>
+ <figure class="scene"><a href="spoke-cabin-20.png" target="_blank" rel="noopener"><img src="spoke-cabin-20.png" width="1448" height="1086" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Overhead view of four rows of harnessed seats in a spherical cabin."></a>
+ <figcaption>Each row has two seats on one side of the aisle and three on the other. This seating plan shows the proposed layout more accurately than the lobby rendering.</figcaption></figure>
+ <h3>How the cabin tilts</h3>
+ <figure class="scene"><a href="spoke-cabin-concept.png" target="_blank" rel="noopener"><img src="spoke-cabin-concept.png" width="1774" height="887" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Three views of a tilting cabin with arrows showing the changing direction of apparent gravity."></a>
+ <figcaption>As the elevator travels inward at steady speed, the floor tilts to reduce the sideways pull passengers feel. They still feel lighter near the axis. The angles are illustrative.</figcaption></figure>
+ </section>`;
+}
 function railway(){
  const nodes=Array.from({length:8},(_,i)=>{
   const a=i*Math.PI/4,x=180+136*Math.sin(a),y=180-136*Math.cos(a);
@@ -225,7 +238,7 @@ function model(){
 }
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
- if(k==='cube')extra=railway();
+ if(k==='cube')extra=railway()+spokeGallery();
  if(k==='gravity')return tag(state)+'<h1>'+names[k]+'</h1><p class="hint">'+desc+'</p>'+editor(k)+rotationGuide()+'<h2>Supporting material</h2>'+ids.map(link).join('');
  if(k==='cost')extra=row('../dashboard/cost.html','Station cost worksheet','Compare three scenarios and download your inputs.');
  if(k==='play')extra=row('../simulations/lab.html','3D gravity lab','Synchronized 200 m and 500 m habitats · WebGL','play')+row('../simulations/drop.html','2D drop experiment','Adjust release height and compare with Earth.','play');
