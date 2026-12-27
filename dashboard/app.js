@@ -64,6 +64,14 @@ function spokeGallery(){
  <h3>How the cabin tilts</h3>
  <figure class="scene"><a href="spoke-cabin-concept.png" target="_blank" rel="noopener"><img src="spoke-cabin-concept.png" width="1774" height="887" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Three views of a tilting cabin with arrows showing the changing direction of apparent gravity."></a>
  <figcaption>As the elevator travels inward at steady speed, the floor tilts to reduce the sideways pull passengers feel. They still feel lighter near the axis. The angles are illustrative.</figcaption></figure>
+ </section>
+ <section id="travel-pipe"><h2>Central travel pipe</h2>
+ <h3>From the elevator to the train</h3>
+ <figure class="scene"><a href="spoke-to-rail-tethers.png" target="_blank" rel="noopener"><img src="spoke-to-rail-tethers.png" width="1774" height="887" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Two passengers float toward the platform with orange tethers clipped to the handrails."></a>
+ <figcaption>In the microgravity lobby, passengers clip their waist tethers to sliding fittings on the handrails. The design still needs a way for the fittings to pass each rail support.</figcaption></figure>
+ <h3>Looking back at the residential ring</h3>
+ <figure class="scene"><a href="axial-gentle-rim.png" target="_blank" rel="noopener"><img src="axial-gentle-rim.png" width="1774" height="887" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="A spoke extends toward the illuminated residential ring, with the Moon visible through the train window."></a>
+ <figcaption>The train stops at the Central Hub before continuing to the Industrial Ring. This concept shows the view through a windowed section of the travel pipe.</figcaption></figure>
  </section>`;
 }
 function railway(){
