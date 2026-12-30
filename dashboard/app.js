@@ -22,7 +22,7 @@ $('nav').innerHTML=Object.entries(sets).map(([h,keys])=>'<small>'+h+'</small>'+k
 $('#finder').insertAdjacentHTML('afterbegin',icon('search',18));$('.private').insertAdjacentHTML('afterbegin',icon('moon',16));
 const sections={
  cost:['Estimate material, labor, delivery and operating costs for the two rings.','In progress',['reports/cost.md']],
- gravity:['Explore how two 500 m rings could spin in opposite directions at 1.89 rpm to produce 1 g at the floor.','In progress',['reports/gravity.md','health','play']],
+ gravity:['Explore how two 1,000 m rings could spin in opposite directions at 1.34 rpm to produce 1 g at the floor.','In progress',['reports/gravity.md','health','play']],
  cube:['Two counter-rotating rings, one for work and one for residential life.','Selected',['reports/rim.md','reports/compare.md','reports/neighborhood.md','reports/dual-rings.md']],
  orbit:['Compare low lunar orbit, near-rectilinear halo orbit and distant retrograde orbit.','Initial study',['orbit-study']],
  moon:['Plan robotic construction, energy and resource use before permanent residency.','Proposed',['orbit-study']],
@@ -61,6 +61,14 @@ function spokeGallery(){
  <h3>Inside the 20-seat cabin</h3>
  <figure class="scene"><a href="spoke-cabin-20.png" target="_blank" rel="noopener"><img src="spoke-cabin-20.png" width="1448" height="1086" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Overhead view of four rows of harnessed seats in a spherical cabin."></a>
  <figcaption>Each row has two seats on one side of the aisle and three on the other. This seating plan shows the proposed layout more accurately than the lobby rendering.</figcaption></figure>
+ <div class="panel">
+ <h3>From the ring to the travel pipe</h3>
+ <p><strong>5–6 minute target</strong> · The 20-seat cabin travels 480 m inward from the residential floor to a proposed transfer point 20 m from the axis.</p>
+ <p>The reinforced spoke has small observation windows with protective shutters and replaceable panels. Cameras provide wider views on cabin displays.</p>
+ <details><summary>How the ride takes about 5 min 31 sec</summary>
+ <p>The cabin reaches 2 m/s over the first 300 m, slows to 1.5 m/s for the next 100 m and approaches at 1 m/s over the last 80 m before stopping.</p>
+ <p>With eight-second speed changes, the ride takes about 301 seconds. Allow another 30 seconds to match the stationary pipe. This estimate excludes queuing, boarding and final docking checks. Passenger comfort and docking time still need testing.</p></details>
+ </div>
  <h3>How the cabin tilts</h3>
  <figure class="scene"><a href="spoke-cabin-concept.png" target="_blank" rel="noopener"><img src="spoke-cabin-concept.png" width="1774" height="887" style="max-height:none;height:auto" loading="lazy" decoding="async" alt="Three views of a tilting cabin with arrows showing the changing direction of apparent gravity."></a>
  <figcaption>As the elevator travels inward at steady speed, the floor tilts to reduce the sideways pull passengers feel. They still feel lighter near the axis. The angles are illustrative.</figcaption></figure>
@@ -95,7 +103,7 @@ function railway(){
  <p><strong>4 trains · 8 proposed stops</strong></p>
  <p>The enclosed track runs along the space-facing outer wall, separated from the pedestrian promenade.</p>
  <p>Orange stops show one possible starting position for each train. All four serve every stop, traveling against the ring’s spin.</p>
- <p>At a 250 m radius, evenly spaced stops are about 644 ft (196 m) apart. At the speed limit, passengers feel about 0.75 g during steady travel.</p>
+ <p>At a 500 m radius, evenly spaced stops are about 1,288 ft (393 m) apart. At the speed limit, passengers feel about 0.82 g during steady travel.</p>
  <details><summary>Open decision · Train capacity</summary><p>Compare 25, 50 and 100 passengers per train after estimating population and peak shift traffic. That would give 100, 200 or 400 places across four trains. No capacity has been selected.</p></details>
  </div></section>`;
 }
@@ -198,7 +206,7 @@ function overview(){
 <h2>Project areas</h2><div class="grid">${[...sets.Engineering,'play'].map(tile).join('')}</div>
 <h2>Planning & decisions</h2>${link('map')}${link('reports/rim.md')}${link('prize')}`};
 const rotationTopics=[
- ['3A','Physics & Calculations','How fast must the rings turn? At a 250 m floor radius, 1.89 rpm gives approximately 1 g. Try a different diameter below.'],
+ ['3A','Physics & Calculations','How fast must the rings turn? At a 500 m floor radius, 1.34 rpm gives approximately 1 g. Try a different diameter below.'],
  ['3B','Rotational Engineering','How can we start both rings spinning in opposite directions while keeping the central hub from spinning? Compare motor placement, bearing options and how the hub handles unequal loads.'],
  ['3C','Structural Engineering','How do the ring walls, spokes and joints carry loads as the station spins and passengers move?'],
  ['3D','Power & Energy','How much energy does spin-up take? Estimate the power needed to offset losses and how much energy braking could recover.'],
@@ -206,12 +214,12 @@ const rotationTopics=[
  ['3F','Human Adaptation','How might passengers experience walking, turning their heads and riding the train? Compare the predictions with human research.']
 ];
 const lessons=[
- ['From diameter to speed','The floor is 250 m from the axis. Its inward acceleration is the square of its speed divided by that radius. To reach 9.81 m/s², the floor must travel at about 49.5 m/s. One full turn takes about 31.7 seconds.','Compare the 200 m and 500 m options. The smaller ring needs more turns per minute to reach the same floor acceleration.','play'],
+ ['From diameter to speed','The floor is 500 m from the axis. Its inward acceleration is the square of its speed divided by that radius. To reach 9.81 m/s², the floor must travel at about 70.0 m/s. One full turn takes about 44.9 seconds.','Compare the 500 m and 1,000 m options. The smaller ring needs more turns per minute to reach the same floor acceleration.','play'],
  ['What turns the rings?','A motor supplies torque to change the spin rate. Bearings support and guide the rotating assembly. The two jobs can use different technologies. One layout to investigate puts a motor at each rotating connection to the hub.','Start with the two rings at rest. If the motors apply equal and opposite torques, their reactions on the hub cancel in the ideal case. If one ring carries more mass near its rim, it may take longer to reach the same speed. Compare how the hub responds during startup and after a load change.','reports/dual-rings.md'],
  ['Follow the load','The floor pushes inward on passengers to keep them moving in a circle. Their equal outward force on the deck must pass into the structure. A continuous hoop carries tension around its circumference. Spokes can carry part of the load, depending on the design.','Trace the load from a full train through the rails and deck. Compare four evenly spaced trains with a case where one stops early and the loads become uneven.','cube'],
  ['Starting and maintaining spin','The energy stored in each ring is half its moment of inertia times the square of its angular speed. Opposite spins can balance angular momentum, but both rings still store energy.','Estimate mass by distance from the axis. Then compare a slow startup with a faster one. For the same final speed, a shorter startup needs more average power. Track bearing losses and possible energy recovery separately.','cost'],
  ['When one drive stops','If a motor loses power, a ring can coast. A seized bearing is different because it can rapidly transfer torque to the hub. Each failure needs its own response.','Trace a loss of power on the work ring. Identify how to detect the fault, protect the other ring, maintain life support and reach shelter if the hub is unavailable. These are design questions, not a validated emergency plan.','reports/dual-rings.md'],
- ['What passengers experience','A person moving against the spin travels more slowly around the axis. At a 250 m radius, the 15 mph train cap gives about 0.75 g during steady travel. At a stop, the same passenger feels about 1 g.','Compare boarding, acceleration and steady riding. The calculator predicts physical loads. Human studies are needed to evaluate comfort, balance and adaptation.','heart']
+ ['What passengers experience','A person moving against the spin travels more slowly around the axis. At a 500 m radius, the 15 mph train cap gives about 0.82 g during steady travel. At a stop, the same passenger feels about 1 g.','Compare boarding, acceleration and steady riding. The calculator predicts physical loads. Human studies are needed to evaluate comfort, balance and adaptation.','heart']
 ];
 const studyPics={
  '3A':['drop-lab.png','A dropped ball helps reveal how the floor moves beneath a free object.'],
@@ -242,7 +250,7 @@ rotationTopics.forEach(([id,title,q],i)=>{
  library.push(id);
 });
 function model(){
- return '<div class="panel"><strong>Rotation calculator · 1 g at the floor</strong><p class="readout"></p><input id="disk" type="range" min="50" max="600" step="10" value="500" aria-label="Floor diameter in metres"><p><button data-d="200">200 m</button> <button data-d="500">500 m</button></p><small>RPM = 60 √(9.81 / radius) / 2π. 500 m is the selected floor diameter. Use 200 m for comparison. Human comfort is still under review.</small></div>'
+ return '<div class="panel"><strong>Rotation calculator · 1 g at the floor</strong><p class="readout"></p><input id="disk" type="range" min="50" max="1000" step="10" value="1000" aria-label="Floor diameter in metres"><p><button data-d="200">200 m</button> <button data-d="500">500 m</button> <button data-d="1000">1,000 m</button></p><small>RPM = 60 √(9.81 / radius) / 2π. 1,000 m is the working floor diameter. Earlier studies use smaller rings. Human comfort is still under review.</small></div>'
 }
 function page(k){
  const [desc,state,ids]=sections[k];let extra='';
